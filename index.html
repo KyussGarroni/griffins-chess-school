@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Griffin's Chess School | Halifax Chess Coaching</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Griffin's Chess School offers friendly, personalized chess lessons for kids, teens, and adults in Halifax and the surrounding area."
+  />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f3e4cf;          /* light beige */
+      --bg-soft: #e4cfaf;
+      --bg-card: #fff7ea;
+      --primary: #111827;     /* near black */
+      --accent: #148f5f;      /* warm green */
+      --accent-soft: #c6e8d5;
+      --border-soft: #dac4a5;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 16px 40px rgba(148, 120, 80, 0.25);
+      --max-width: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.7), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(190, 149, 96, 0.25), transparent 60%),
+        var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.8rem 1.25rem 3rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background:
+        linear-gradient(135deg, #171717, #111827);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand-logo span {
+      font-size: 1.5rem;
+      color: #fef9c3;
+    }
+
+    .brand-text h1 {
+      font-family: "Crimson Text", serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .header-tagline {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .header-tagline span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(17, 24, 39, 0.1);
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(6px);
+    }
+
+    .header-tagline span::before {
+      content: "♟";
+      font-size: 0.85rem;
+    }
+
+    main {
+      display: grid;
+      gap: 1.8rem;
+    }
+
+    @media (min-width: 900px) {
+      main {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      }
+    }
+
+    .hero-card {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(252, 244, 231, 0.96)),
+        repeating-linear-gradient(
+          45deg,
+          rgba(193, 162, 115, 0.18),
+          rgba(193, 162, 115, 0.18) 16px,
+          rgba(241, 221, 191, 0.35) 16px,
+          rgba(241, 221, 191, 0.35) 32px
+        );
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(168, 120, 73, 0.4);
+      box-shadow: var(--shadow-soft);
+      padding: 1.6rem 1.5rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "♜";
+      font-size: 5rem;
+      color: rgba(148, 120, 80, 0.12);
+      position: absolute;
+      bottom: -0.7rem;
+      right: 1rem;
+    }
+
+    .hero-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-title {
+      font-family: "Crimson Text", serif;
+      font-size: 2rem;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-highlight {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 143, 95, 0.28);
+      background: #f0fdf4;
+      font-size: 0.75rem;
+      color: #064e3b;
+    }
+
+    .pill span {
+      font-size: 0.85rem;
+    }
+
+    .hero-list {
+      list-style: none;
+      margin-bottom: 1.4rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .hero-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-list li::before {
+      content: "♘";
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-top: 0.05rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #15803d, #22c55e);
+      color: #f9fafb;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(22, 163, 74, 0.3);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(22, 163, 74, 0.4);
+      filter: brightness(1.02);
+    }
+
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.7);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-secondary span {
+      font-size: 0.85rem;
+    }
+
+    .side-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(244, 232, 210, 0.96));
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      padding: 1.2rem 1.25rem 1.3rem;
+      font-size: 0.82rem;
+    }
+
+    .side-card h2 {
+      font-family: "Crimson Text", serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .side-card p {
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .badge {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(17, 24, 39, 0.1);
+      background: rgba(243, 232, 219, 0.9);
+      font-size: 0.72rem;
+      color: var(--text-main);
+    }
+
+    .small-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .side-list {
+      list-style: none;
+      margin-top: 0.4rem;
+    }
+
+    .side-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .side-list li span {
+      font-size: 0.85rem;
+    }
+
+    .side-list li::before {
+      content: "•";
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .section {
+      margin-top: 2rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(252, 244, 232, 0.98));
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      padding: 1.4rem 1.4rem 1.7rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: "Crimson Text", serif;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title::before {
+      content: "♞";
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .section-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .section-grid {
+      display: grid;
+      gap: 1.3rem;
+    }
+
+    @media (min-width: 880px) {
+      .section-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      }
+    }
+
+    .how-list {
+      list-style: none;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .how-list li {
+      margin-bottom: 0.7rem;
+    }
+
+    .how-step-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .how-step-title {
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+
+    .how-step-text {
+      color: var(--text-muted);
+    }
+
+    .estimate-card {
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(4, 120, 87, 0.45);
+      background: #f0fdf4;
+      padding: 0.9rem 0.9rem;
+      font-size: 0.84rem;
+    }
+
+    .estimate-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #047857;
+      margin-bottom: 0.25rem;
+    }
+
+    .estimate-main {
+      font-weight: 600;
+      color: #064e3b;
+      margin-bottom: 0.1rem;
+    }
+
+    .estimate-note {
+      font-size: 0.76rem;
+      color: #047857;
+    }
+
+    .form-card {
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      background: #ffffff;
+      padding: 1rem 1.05rem 1.1rem;
+      box-shadow: 0 10px 24px rgba(148, 163, 184, 0.28);
+    }
+
+    form {
+      display: grid;
+      gap: 0.8rem;
+      font-size: 0.84rem;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 640px) {
+      .form-row--two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid rgba(209, 213, 219, 1);
+      background: #f9fafb;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    textarea {
+      border-radius: 12px;
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft);
+      background: #ffffff;
+    }
+
+    .helper-text {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 0.3rem;
+    }
+
+    .small-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 1.8rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer span {
+      font-family: "Crimson Text", serif;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      header,
+      .hero-cta-row .btn-secondary {
+        display: none !important;
+      }
+      .page {
+        padding-top: 1rem;
+      }
+      .hero-card {
+        box-shadow: none;
+      }
+      .section,
+      .side-card {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="brand-logo">
+          <span>♔</span>
+        </div>
+        <div class="brand-text">
+          <h1>Griffin's Chess School</h1>
+          <p>Personal chess coaching · Halifax & online</p>
+        </div>
+      </div>
+      <div class="header-tagline">
+        <span>Friendly, one-on-one lessons for all ages</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO / INTRO -->
+      <section class="hero-card">
+        <div class="hero-eyebrow">Private Chess Coaching</div>
+        <h2 class="hero-title">Build real chess skills with patient, one-on-one guidance.</h2>
+        <p class="hero-subtitle">
+          Griffin offers structured lessons tailored to your current level—whether you’re learning how the pieces move
+          or sharpening your tournament play.
+        </p>
+
+        <div class="hero-highlight">
+          <div class="pill">
+            <span>♗</span>
+            <span>Beginner to advanced players</span>
+          </div>
+          <div class="pill">
+            <span>♘</span>
+            <span>Kids, teens & adults welcome</span>
+          </div>
+          <div class="pill">
+            <span>♙</span>
+            <span>Halifax, Dartmouth & online</span>
+          </div>
+        </div>
+
+        <ul class="hero-list">
+          <li>Fundamentals: openings, tactics, endgames, and board vision.</li>
+          <li>Game review: learn from your own games with clear feedback.</li>
+          <li>Custom training plans based on your goals and schedule.</li>
+        </ul>
+
+        <div class="hero-cta-row">
+          <button class="btn-primary" onclick="document.getElementById('inquiry').scrollIntoView({ behavior: 'smooth' });">
+            Book a free intro chat
+          </button>
+          <div class="btn-secondary">
+            <span>♞</span>
+            <span>Tell Griffin about your chess experience and location to get a price estimate.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS / ABOUT -->
+      <aside class="side-card">
+        <h2>About Griffin</h2>
+        <p>
+          Griffin is a patient, encouraging chess coach who focuses on building confidence and clear thinking over
+          memorizing long lines. Use this space to add a short paragraph about his playing background, coaching
+          experience, or tournament results.
+        </p>
+
+        <div class="small-label">Teaching focus</div>
+        <div class="badge-row">
+          <div class="badge">Solid opening foundations</div>
+          <div class="badge">Tactics & calculation drills</div>
+          <div class="badge">Endgame technique</div>
+          <div class="badge">Practical thinking in time pressure</div>
+        </div>
+
+        <div class="small-label">Who lessons are great for</div>
+        <ul class="side-list">
+          <li><span>New players who want a friendly, structured introduction.</span></li>
+          <li><span>Kids and teens building focus and problem-solving skills.</span></li>
+          <li><span>Adult improvers trying to break through rating plateaus.</span></li>
+        </ul>
+      </aside>
+    </main>
+
+    <!-- HOW IT WORKS + ESTIMATE / FORM -->
+    <section id="inquiry" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Get a lesson plan & price estimate</h2>
+          <p class="section-subtitle">
+            Share a bit about your chess background and where you’re based—Griffin will follow up with a suggested plan and availability.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-grid">
+        <div>
+          <ul class="how-list">
+            <li>
+              <div class="how-step-label">Step 1</div>
+              <div class="how-step-title">Tell us about your chess experience</div>
+              <div class="how-step-text">
+                Are you brand new to the game, just starting to play online, or already playing in school or local clubs? A quick description
+                helps Griffin tailor your first few sessions.
+              </div>
+            </li>
+            <li>
+              <div class="how-step-label">Step 2</div>
+              <div class="how-step-title">Share your age & location</div>
+              <div class="how-step-text">
+                Griffin is based in Halifax. In-person pricing is slightly different for Halifax vs. neighbouring areas like Dartmouth, while
+                online lessons are kept more accessible.
+              </div>
+            </li>
+            <li>
+              <div class="how-step-label">Step 3</div>
+              <div class="how-step-title">Receive a customized estimate</div>
+              <div class="how-step-text">
+                Once you submit the form, you’ll receive a follow-up with a suggested schedule, lesson structure, and final pricing based on
+                your location and goals.
+              </div>
+            </li>
+          </ul>
+
+          <div class="estimate-card">
+            <div class="estimate-label">Instant rough estimate</div>
+            <div id="estimateText" class="estimate-main">
+              Choose a location on the form to see a rough hourly rate and sample package.
+            </div>
+            <div class="estimate-note">
+              Final pricing will be confirmed by Griffin over email once he reviews your details.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <!-- IMPORTANT: replace the action URL with your Formspree endpoint -->
+          <form
+            id="chessForm"
+            action="https://formspree.io/f/YOUR_FORMSPREE_ID_HERE"
+            method="POST"
+          >
+            <input type="hidden" name="_subject" value="New inquiry for Griffin's Chess School" />
+            <input type="hidden" id="priceEstimateField" name="price_estimate" value="" />
+
+            <div class="form-row form-row--two">
+              <div>
+                <label for="name">Your name</label>
+                <input type="text" id="name" name="name" placeholder="First &amp; last name" required />
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-row form-row--two">
+              <div>
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" min="4" max="99" placeholder="e.g., 10, 16, 32" />
+              </div>
+              <div>
+                <label for="experience">Chess experience</label>
+                <select id="experience" name="experience" required>
+                  <option value="">Select level</option>
+                  <option value="Beginner">Beginner – just learning the rules</option>
+                  <option value="Improver">Improver – plays casually or online</option>
+                  <option value="Club / Tournament">Club / tournament player</option>
+                </select>
+                <div class="helper-text">Short description is fine—you can add more below.</div>
+              </div>
+            </div>
+
+            <div class="form-row form-row--two">
+              <div>
+                <label for="location">Location</label>
+                <select id="location" name="location" required>
+                  <option value="">Select area</option>
+                  <option value="Halifax">Halifax</option>
+                  <option value="Dartmouth">Dartmouth</option>
+                  <option value="Other HRM">Other HRM</option>
+                  <option value="Online">Online only</option>
+                </select>
+                <div class="helper-text">
+                  Rough pricing is adjusted based on travel and whether lessons are online or in person.
+                </div>
+              </div>
+              <div>
+                <label for="format">Preferred format</label>
+                <select id="format" name="format">
+                  <option value="">No preference</option>
+                  <option value="In person">In person</option>
+                  <option value="Online">Online (video + shared board)</option>
+                  <option value="Hybrid">Hybrid (mix of both)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="goals">Chess goals & notes</label>
+                <textarea
+                  id="goals"
+                  name="goals"
+                  placeholder="Example: “I know the basics and want to get better at not blundering pieces. I mostly play online rapid games.”"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="submit-row">
+              <button type="submit" class="btn-primary">
+                Submit inquiry
+              </button>
+              <div class="small-note">
+                You’ll receive a reply directly from Griffin with availability and a tailored lesson plan.
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Griffin's Chess School</span> · Halifax & online · For lesson inquiries, please use the form above.
+    </footer>
+  </div>
+
+  <script>
+    function updateEstimate() {
+      const locationSelect = document.getElementById("location");
+      const experienceSelect = document.getElementById("experience");
+      const estimateEl = document.getElementById("estimateText");
+      const hiddenEstimate = document.getElementById("priceEstimateField");
+
+      if (!locationSelect || !estimateEl) return;
+
+      const location = locationSelect.value;
+      const experience = experienceSelect ? experienceSelect.value : "";
+
+      let hourly = null;
+      let locationNote = "";
+
+      // Simple location-based pricing logic (in CAD)
+      if (location === "Halifax") {
+        hourly = 35;
+        locationNote = "Halifax (no extra travel)";
+      } else if (location === "Dartmouth") {
+        hourly = 38;
+        locationNote = "Dartmouth (short travel from Halifax)";
+      } else if (location === "Other HRM") {
+        hourly = 40;
+        locationNote = "other areas of HRM (additional travel)";
+      } else if (location === "Online") {
+        hourly = 32;
+        locationNote = "online lessons (no travel)";
+      }
+
+      if (!hourly) {
+        estimateEl.textContent = "Choose a location on the form to see a rough hourly rate and sample package.";
+        if (hiddenEstimate) hiddenEstimate.value = "";
+        return;
+      }
+
+      const packageHours = 5;
+      const packagePrice = hourly * packageHours;
+
+      let levelNote = "";
+      if (experience === "Beginner") {
+        levelNote = " Beginners often start with shorter, more frequent sessions.";
+      } else if (experience === "Club / Tournament") {
+        levelNote = " More advanced players may focus on deeper game analysis and training plans.";
+      }
+
+      const text = `Estimated rate: ~$${hourly}/hour (${locationNote}). Example: ${packageHours} lessons ≈ $${packagePrice} total.${levelNote}`;
+
+      estimateEl.textContent = text;
+      if (hiddenEstimate) hiddenEstimate.value = text;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const locationSelect = document.getElementById("location");
+      const experienceSelect = document.getElementById("experience");
+
+      if (locationSelect) {
+        locationSelect.addEventListener("change", updateEstimate);
+      }
+      if (experienceSelect) {
+        experienceSelect.addEventListener("change", updateEstimate);
+      }
+
+      // Initialize estimate text
+      updateEstimate();
+    });
+  </script>
+</body>
+</html>
